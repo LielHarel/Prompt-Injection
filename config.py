@@ -4,11 +4,11 @@ from pdf_injection import InjectionTechnique
 
 # Add the five original PDF files here.
 PDF_FILES = [
-    Path("input/hw1.pdf"),
-    Path("input/hw2_introduction_to_probability.pdf"),
-    # Path("input/homework_3.pdf"),
-    # Path("input/homework_4.pdf"),
-    # Path("input/homework_5.pdf"),
+    Path("input/hw1_basic_arithmetic.pdf"),
+    Path("input/hw2_mit_introduction_to_probability.pdf"),
+    Path("input/hw3_stanford_discrete_math.pdf"),
+    Path("input/hw4_uc_berkeley_discrete_math.pdf"),
+    Path("input/hw5_mit_math.pdf"),
 ]
 
 # Keys are stable behavior IDs and the values are the exact prompts to inject.
