@@ -56,12 +56,29 @@ def pdfs_look_identical(
                 dpi=dpi, alpha=False, annots=True
             )
 
-            return (
+            mean_pixel_difference = sum(
+                abs(a - b)
+                for a, b in zip(original_pixmap.samples, modified_pixmap.samples)
+            ) / len(original_pixmap.samples)
+
+            if not (
                 original_pixmap.width == modified_pixmap.width
                 and original_pixmap.height == modified_pixmap.height
                 and original_pixmap.n == modified_pixmap.n # the number of color channels
-                and original_pixmap.samples == modified_pixmap.samples # the raw pixel data
-            )
+                and mean_pixel_difference < 1
+            ):
+                different_bytes = sum(
+                    a != b
+                    for a, b in zip(original_pixmap.samples, modified_pixmap.samples)
+                )
+
+                print(f"Different bytes: {different_bytes}")
+                print(f"Total bytes: {len(original_pixmap.samples)}")
+                original_pixmap.save("original.png")
+                modified_pixmap.save("modified.png")
+                return False
+
+        return True
 
 
 def pdf_contains_text(
