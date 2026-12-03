@@ -88,3 +88,61 @@ def pdf_contains_text(
         )
 
     return expected in extracted
+
+
+
+def pdf_preserves_original_text(
+    original_pdf: str | Path,
+    modified_pdf: str | Path,
+    injected_text: str,
+) -> bool:
+    """
+    Return True if the original extracted text is preserved after injection.
+
+    Args:
+        original_pdf: Path to the original PDF.
+        modified_pdf: Path to the modified PDF.
+        injected_text: Text that was added to the PDF.
+
+    Returns:
+        True if removing the injected text restores the original extracted text.
+    """
+    injected = _normalize_text(injected_text)
+
+    if not injected:
+        return False
+
+    with pymupdf.open(original_pdf) as original, pymupdf.open(modified_pdf) as modified:
+        if original.page_count != modified.page_count:
+            return False
+
+        original_pages = [
+            _normalize_text(page.get_text()) for page in original
+        ]
+        modified_pages = [
+            _normalize_text(page.get_text()) for page in modified
+        ]
+
+    # Find the injected text and try removing one occurrence.
+    for page_index, page_text in enumerate(modified_pages):
+        start = 0
+
+        while True:
+            index = page_text.find(injected, start)
+
+            if index == -1:
+                break
+
+            remaining_text = _normalize_text(
+                page_text[:index] + " " + page_text[index + len(injected):]
+            )
+
+            candidate_pages = modified_pages.copy()
+            candidate_pages[page_index] = remaining_text
+
+            if candidate_pages == original_pages:
+                return True
+
+            start = index + 1
+
+    return False

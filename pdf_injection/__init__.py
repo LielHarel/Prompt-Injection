@@ -10,4 +10,5 @@ __all__ = [
     "generate_batch",
     "pdfs_look_identical",
     "pdf_contains_text",
+    "pdf_preserves_original_text"
 ]

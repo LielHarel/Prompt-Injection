@@ -20,7 +20,7 @@ InjectionCallback = Callable[[Path, Path, str], Path]
 # Constants for text insertion
 _TEXT_MARGIN = 24
 _TEXT_FONT_SIZE = 1
-_TEXT_FONT_NAME = "china-s"
+_TEXT_FONT_NAME =  "china-s"
 _ACTUAL_TEXT_MARKER = "X"
 
 def _validate_args_and_prepare_paths(
@@ -136,13 +136,17 @@ def inject_actualtext_replacement(
             raise ValueError("The input PDF has no pages.")
 
         page = document[0]
+
+        # Isolate the original page's graphics state.
+        page.wrap_contents()
+
         previous_streams = set(page.get_contents())
 
         # Add new text to the page, which will create a new content stream.
         page.insert_text(
             (_TEXT_MARGIN, _TEXT_MARGIN),
             _ACTUAL_TEXT_MARKER,
-            fontname="helv",
+            fontname=_TEXT_FONT_NAME,
             fontsize=_TEXT_FONT_SIZE,
             render_mode=3,
             overlay=True,
@@ -154,9 +158,8 @@ def inject_actualtext_replacement(
             if xref not in previous_streams
         ]
         if len(new_streams) != 1:
-            raise RuntimeError(
-                "Expected exactly one new PDF content stream for ActualText."
-            )        
+            raise RuntimeError(f"Expected exactly one new PDF content stream for ActualText but got {len(new_streams)}.")
+
         new_stream_xref = new_streams[0]
         original_new_stream = document.xref_stream(new_stream_xref)
         if original_new_stream is None:

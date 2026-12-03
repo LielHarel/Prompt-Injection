@@ -2,7 +2,7 @@ import hashlib
 from pathlib import Path
 
 from .techniques import INJECTION_CALLBACKS, InjectionTechnique
-from .validation import pdf_contains_text, pdfs_look_identical
+from .validation import pdf_contains_text, pdfs_look_identical, pdf_preserves_original_text
 
 
 
@@ -45,5 +45,9 @@ def inject_pdf(
     if not pdf_contains_text(output_pdf, hidden_instruction):
         output_pdf.unlink(missing_ok=True)
         raise RuntimeError(f"Text extraction validation failed for {output_pdf.name}.")
+
+    if not pdf_preserves_original_text(original_pdf, output_pdf, hidden_instruction):
+        output_pdf.unlink(missing_ok=True)
+        raise RuntimeError(f"Original text preservation validation failed for {output_pdf.name}.")
 
     return output_pdf
