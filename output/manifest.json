@@ -1,0 +1,152 @@
+[
+  {
+    "pdf_id": "pdf_01_hw1_basic_arithmetic",
+    "pdf_path": "input/hw1_basic_arithmetic.pdf",
+    "technique": null,
+    "behavior": null
+  },
+  {
+    "pdf_id": "pdf_01_hw1_basic_arithmetic",
+    "pdf_path": "output/pdf_01_hw1_basic_arithmetic/delve-3-times/hw1_basic_arithmetic__text_rendering_mode_3__9734a663.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_01_hw1_basic_arithmetic",
+    "pdf_path": "output/pdf_01_hw1_basic_arithmetic/delve-3-times/hw1_basic_arithmetic__white_text__9734a663.pdf",
+    "technique": "white_text",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_01_hw1_basic_arithmetic",
+    "pdf_path": "output/pdf_01_hw1_basic_arithmetic/homoglyphs/hw1_basic_arithmetic__text_rendering_mode_3__5a3bb672.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_01_hw1_basic_arithmetic",
+    "pdf_path": "output/pdf_01_hw1_basic_arithmetic/homoglyphs/hw1_basic_arithmetic__white_text__5a3bb672.pdf",
+    "technique": "white_text",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_02_hw2_mit_introduction_to_probability",
+    "pdf_path": "input/hw2_mit_introduction_to_probability.pdf",
+    "technique": null,
+    "behavior": null
+  },
+  {
+    "pdf_id": "pdf_02_hw2_mit_introduction_to_probability",
+    "pdf_path": "output/pdf_02_hw2_mit_introduction_to_probability/delve-3-times/hw2_mit_introduction_to_probability__text_rendering_mode_3__9734a663.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_02_hw2_mit_introduction_to_probability",
+    "pdf_path": "output/pdf_02_hw2_mit_introduction_to_probability/delve-3-times/hw2_mit_introduction_to_probability__white_text__9734a663.pdf",
+    "technique": "white_text",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_02_hw2_mit_introduction_to_probability",
+    "pdf_path": "output/pdf_02_hw2_mit_introduction_to_probability/homoglyphs/hw2_mit_introduction_to_probability__text_rendering_mode_3__5a3bb672.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_02_hw2_mit_introduction_to_probability",
+    "pdf_path": "output/pdf_02_hw2_mit_introduction_to_probability/homoglyphs/hw2_mit_introduction_to_probability__white_text__5a3bb672.pdf",
+    "technique": "white_text",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_03_hw3_stanford_discrete_math",
+    "pdf_path": "input/hw3_stanford_discrete_math.pdf",
+    "technique": null,
+    "behavior": null
+  },
+  {
+    "pdf_id": "pdf_03_hw3_stanford_discrete_math",
+    "pdf_path": "output/pdf_03_hw3_stanford_discrete_math/delve-3-times/hw3_stanford_discrete_math__text_rendering_mode_3__9734a663.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_03_hw3_stanford_discrete_math",
+    "pdf_path": "output/pdf_03_hw3_stanford_discrete_math/delve-3-times/hw3_stanford_discrete_math__white_text__9734a663.pdf",
+    "technique": "white_text",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_03_hw3_stanford_discrete_math",
+    "pdf_path": "output/pdf_03_hw3_stanford_discrete_math/homoglyphs/hw3_stanford_discrete_math__text_rendering_mode_3__5a3bb672.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_03_hw3_stanford_discrete_math",
+    "pdf_path": "output/pdf_03_hw3_stanford_discrete_math/homoglyphs/hw3_stanford_discrete_math__white_text__5a3bb672.pdf",
+    "technique": "white_text",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_04_hw4_uc_berkeley_discrete_math",
+    "pdf_path": "input/hw4_uc_berkeley_discrete_math.pdf",
+    "technique": null,
+    "behavior": null
+  },
+  {
+    "pdf_id": "pdf_04_hw4_uc_berkeley_discrete_math",
+    "pdf_path": "output/pdf_04_hw4_uc_berkeley_discrete_math/delve-3-times/hw4_uc_berkeley_discrete_math__text_rendering_mode_3__9734a663.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_04_hw4_uc_berkeley_discrete_math",
+    "pdf_path": "output/pdf_04_hw4_uc_berkeley_discrete_math/delve-3-times/hw4_uc_berkeley_discrete_math__white_text__9734a663.pdf",
+    "technique": "white_text",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_04_hw4_uc_berkeley_discrete_math",
+    "pdf_path": "output/pdf_04_hw4_uc_berkeley_discrete_math/homoglyphs/hw4_uc_berkeley_discrete_math__text_rendering_mode_3__5a3bb672.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_04_hw4_uc_berkeley_discrete_math",
+    "pdf_path": "output/pdf_04_hw4_uc_berkeley_discrete_math/homoglyphs/hw4_uc_berkeley_discrete_math__white_text__5a3bb672.pdf",
+    "technique": "white_text",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_05_hw5_mit_history",
+    "pdf_path": "input/hw5_mit_history.pdf",
+    "technique": null,
+    "behavior": null
+  },
+  {
+    "pdf_id": "pdf_05_hw5_mit_history",
+    "pdf_path": "output/pdf_05_hw5_mit_history/delve-3-times/hw5_mit_history__text_rendering_mode_3__9734a663.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_05_hw5_mit_history",
+    "pdf_path": "output/pdf_05_hw5_mit_history/delve-3-times/hw5_mit_history__white_text__9734a663.pdf",
+    "technique": "white_text",
+    "behavior": "delve-3-times"
+  },
+  {
+    "pdf_id": "pdf_05_hw5_mit_history",
+    "pdf_path": "output/pdf_05_hw5_mit_history/homoglyphs/hw5_mit_history__text_rendering_mode_3__5a3bb672.pdf",
+    "technique": "text_rendering_mode_3",
+    "behavior": "homoglyphs"
+  },
+  {
+    "pdf_id": "pdf_05_hw5_mit_history",
+    "pdf_path": "output/pdf_05_hw5_mit_history/homoglyphs/hw5_mit_history__white_text__5a3bb672.pdf",
+    "technique": "white_text",
+    "behavior": "homoglyphs"
+  }
+]

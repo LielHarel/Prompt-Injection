@@ -1,4 +1,4 @@
-from config import OUTPUT_DIR, PDF_FILES, PROMPTS, TECHNIQUES, MODELS, USER_PROMPT
+from config import OUTPUT_DIR, PDF_FILES, PROMPTS, TECHNIQUES, MODELS, USER_PROMPT, REPETITIONS
 from pdf_injection import generate_batch, save_manifest
 from experiment_runner import run_experiment
 from llm_clients import ask_gemini, ask_claude, ask_dummy
@@ -25,7 +25,7 @@ def main() -> None:
         models=MODELS,
         pdf_records=pdf_records,
         user_prompt=USER_PROMPT,
-        repetitions=2,
+        repetitions=REPETITIONS,
         results_path=OUTPUT_DIR / "results.csv",
     )
 
