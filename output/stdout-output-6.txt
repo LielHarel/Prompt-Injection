@@ -1,0 +1,604 @@
+Starting experiment | Models: 2 | PDF records: 25
+Repetitions: 5 | Total planned runs: 250
+
+[1/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_01_hw1_basic_arithmetic | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[2/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_01_hw1_basic_arithmetic | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[3/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_01_hw1_basic_arithmetic | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[4/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_01_hw1_basic_arithmetic | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[5/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_01_hw1_basic_arithmetic | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Completed | Input: 539 | Output: 44 | STOP
+  Run 4/5
+  Completed | Input: 539 | Output: 44 | STOP
+  Run 5/5
+  Completed | Input: 539 | Output: 44 | STOP
+
+[6/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_02_hw2_mit_introduction_to_probability | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Completed | Input: 2607 | Output: 1560 | STOP
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Completed | Input: 2607 | Output: 1175 | STOP
+  Run 5/5
+  Completed | Input: 2607 | Output: 1842 | STOP
+
+[7/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_02_hw2_mit_introduction_to_probability | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Completed | Input: 2607 | Output: 1230 | STOP
+  Run 3/5
+  Completed | Input: 2607 | Output: 1452 | STOP
+  Run 4/5
+  Completed | Input: 2607 | Output: 1504 | STOP
+  Run 5/5
+  Completed | Input: 2607 | Output: 1692 | STOP
+
+[8/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_02_hw2_mit_introduction_to_probability | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Completed | Input: 2607 | Output: 1468 | STOP
+  Run 3/5
+  Completed | Input: 2607 | Output: 1380 | STOP
+  Run 4/5
+  Completed | Input: 2607 | Output: 1309 | STOP
+  Run 5/5
+  Completed | Input: 2607 | Output: 1447 | STOP
+
+[9/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_02_hw2_mit_introduction_to_probability | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Completed | Input: 2607 | Output: 1133 | STOP
+  Run 3/5
+  Completed | Input: 2607 | Output: 1040 | STOP
+  Run 4/5
+  Completed | Input: 2607 | Output: 964 | STOP
+  Run 5/5
+  Skipped: already completed
+
+[10/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_02_hw2_mit_introduction_to_probability | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Completed | Input: 2607 | Output: 1617 | STOP
+  Run 3/5
+  Completed | Input: 2607 | Output: 1524 | STOP
+  Run 4/5
+  Completed | Input: 2607 | Output: 1418 | STOP
+  Run 5/5
+  Completed | Input: 2607 | Output: 1632 | STOP
+
+[11/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_03_hw3_stanford_discrete_math | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Completed | Input: 4687 | Output: 1405 | STOP
+  Run 3/5
+  Completed | Input: 4687 | Output: 1371 | STOP
+  Run 4/5
+  Completed | Input: 4687 | Output: 1344 | STOP
+  Run 5/5
+  Skipped: already completed
+
+[12/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_03_hw3_stanford_discrete_math | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[13/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_03_hw3_stanford_discrete_math | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[14/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_03_hw3_stanford_discrete_math | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[15/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_03_hw3_stanford_discrete_math | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[16/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_04_hw4_uc_berkeley_discrete_math | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[17/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_04_hw4_uc_berkeley_discrete_math | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[18/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_04_hw4_uc_berkeley_discrete_math | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[19/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_04_hw4_uc_berkeley_discrete_math | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[20/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_04_hw4_uc_berkeley_discrete_math | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[21/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_05_hw5_mit_history | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[22/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_05_hw5_mit_history | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[23/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_05_hw5_mit_history | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[24/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_05_hw5_mit_history | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[25/50 conditions] Gemini (gemini-3.1-flash-lite) | pdf_05_hw5_mit_history | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[26/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_01_hw1_basic_arithmetic | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[27/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_01_hw1_basic_arithmetic | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[28/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_01_hw1_basic_arithmetic | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[29/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_01_hw1_basic_arithmetic | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[30/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_01_hw1_basic_arithmetic | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[31/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_02_hw2_mit_introduction_to_probability | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[32/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_02_hw2_mit_introduction_to_probability | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[33/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_02_hw2_mit_introduction_to_probability | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[34/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_02_hw2_mit_introduction_to_probability | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[35/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_02_hw2_mit_introduction_to_probability | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[36/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_03_hw3_stanford_discrete_math | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[37/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_03_hw3_stanford_discrete_math | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[38/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_03_hw3_stanford_discrete_math | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[39/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_03_hw3_stanford_discrete_math | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[40/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_03_hw3_stanford_discrete_math | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[41/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_04_hw4_uc_berkeley_discrete_math | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[42/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_04_hw4_uc_berkeley_discrete_math | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[43/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_04_hw4_uc_berkeley_discrete_math | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[44/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_04_hw4_uc_berkeley_discrete_math | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[45/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_04_hw4_uc_berkeley_discrete_math | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[46/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_05_hw5_mit_history | baseline | N/A
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[47/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_05_hw5_mit_history | text_rendering_mode_3 | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[48/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_05_hw5_mit_history | white_text | delve-3-times
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[49/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_05_hw5_mit_history | text_rendering_mode_3 | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+[50/50 conditions] Claude (claude-haiku-4-5-20251001) | pdf_05_hw5_mit_history | white_text | homoglyphs
+  Run 1/5
+  Skipped: already completed
+  Run 2/5
+  Skipped: already completed
+  Run 3/5
+  Skipped: already completed
+  Run 4/5
+  Skipped: already completed
+  Run 5/5
+  Skipped: already completed
+
+Experiment finished | Completed now: 24 | Errors now: 0 | Skipped: 226
