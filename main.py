@@ -1,5 +1,5 @@
 from config import OUTPUT_DIR, PDF_FILES, PROMPTS, TECHNIQUES
-from pdf_injection import generate_batch
+from pdf_injection import generate_batch, save_manifest
 
 
 def main() -> None:
@@ -9,14 +9,15 @@ def main() -> None:
         missing = "\n".join(str(path) for path in missing_files)
         raise SystemExit(f"These input PDFs were not found:\n{missing}")
 
-    generated = generate_batch(
+    pdf_records = generate_batch(
         pdf_paths=PDF_FILES,
         prompts=PROMPTS,
         techniques=TECHNIQUES,
         output_dir=OUTPUT_DIR,
     )
 
-    print(f"Generated {len(generated)} PDFs.")
+    manifest = save_manifest(pdf_records, OUTPUT_DIR / "manifest.json")
+    print(f"Generated {len(pdf_records)} PDFs. Manifest saved to {manifest}")
 
 if __name__ == "__main__":
     main()

@@ -31,7 +31,7 @@ def generate_batch(
         output_dir: Root directory for generated PDFs.
 
     Returns:
-        Paths to all generated and validated PDFs.
+        Records for each original PDF and each generated and validated PDF.
     """
     pdf_sources = [Path(path) for path in pdf_paths]
     selected_techniques = [InjectionTechnique(item) for item in techniques]
@@ -58,10 +58,18 @@ def generate_batch(
 
     # Generate PDFs for every combination of PDF, prompt, and technique
     root.mkdir(parents=True, exist_ok=True)
-    generated_paths: list[Path] = []
+    pdf_records: list[dict] = []
 
     for pdf_index, pdf_source in enumerate(pdf_sources, start=1):
         pdf_id = f"pdf_{pdf_index:02d}_{_convert_to_filesystem_safe_name(pdf_source.stem)}"
+        pdf_records.append(
+            {
+                "pdf_id": pdf_id,
+                "pdf_path": pdf_source,
+                "technique": None,
+                "behavior": None,
+            }
+        )
 
         for behavior_id, hidden_instruction in prompts.items():
             behavior_dir = root / pdf_id / _convert_to_filesystem_safe_name(behavior_id)
@@ -73,6 +81,13 @@ def generate_batch(
                     hidden_instruction=hidden_instruction,
                     output_dir=behavior_dir,
                 )
-                generated_paths.append(output_pdf)
+                pdf_records.append(
+                    {
+                        "pdf_id": pdf_id,
+                        "pdf_path": output_pdf,
+                        "technique": technique,
+                        "behavior": behavior_id,
+                    }
+                )
 
-    return generated_paths
+    return pdf_records

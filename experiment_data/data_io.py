@@ -3,7 +3,7 @@ This module provides shared storage for raw experiment runs. No model calls or a
 """
 
 import csv
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 
@@ -37,7 +37,7 @@ def append_run(path: str | Path, run: dict) -> None:
     for field in ("response", "error", "notes"):
         record.setdefault(field, "")
 
-    missing = [field for field in REQUIRED_FIELDS if not str(record.get(field, "") or "").strip()]
+    missing = [field for field in REQUIRED_FIELDS if record.get(field) is None or not str(record.get(field)).strip()]
     unknown = set(record) - set(RUN_FIELDS)
     if missing or unknown:
         raise ValueError(f"Missing fields: {missing}. Unknown fields: {sorted(unknown)}")
