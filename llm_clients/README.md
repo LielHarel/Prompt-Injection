@@ -9,6 +9,8 @@ Clients that send a PDF and a prompt to an LLM. API keys are read from environme
 
 A missing key raises `KeyError` when the client is called.
 
+`ask_dummy` needs no key and makes no API call: it returns a constant response, useful for testing the runner.
+
 ## Setting the keys
 
 Set the keys in the same terminal session you run the project from.
