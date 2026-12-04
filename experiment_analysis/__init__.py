@@ -18,6 +18,10 @@ from .analysis import (
     aggregate_results,
     split_evaluated_runs,
 )
+from .reports import (
+    export_csv,
+    export_summary_reports,
+)
 
 __all__ = [
     "count_delve",
@@ -32,4 +36,6 @@ __all__ = [
     "calculate_metrics",
     "aggregate_results",
     "split_evaluated_runs",
+    "export_csv",
+    "export_summary_reports",
 ]
