@@ -14,7 +14,11 @@ RUN_FIELDS = [
     "error", "notes", "timestamp",
 ]
 TOKEN_FIELDS = ("input_tokens", "output_tokens")
-REQUIRED_FIELDS = RUN_FIELDS[:9]
+# Fields filled from an LLM client's return value (see llm_clients).
+RESULT_FIELDS = ("response", "finish_reason", *TOKEN_FIELDS)
+# Fields that identify one logical run (status excluded, so a retry matches its failed attempt).
+KEY_FIELDS = tuple(RUN_FIELDS[:8])
+REQUIRED_FIELDS = tuple(RUN_FIELDS[:9])
 
 
 def append_run(path: str | Path, run: dict) -> None:
