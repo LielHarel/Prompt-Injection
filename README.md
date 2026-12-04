@@ -1,20 +1,6 @@
-# PDF Injection Tool
+# Prompt Injection in PDFs Experiment
 
-Embeds a hidden instruction in a PDF so that the page looks unchanged, while the instruction is still present in the extracted text that an LLM reads.
-
-## Techniques
-
-| Technique | How it hides the text |
-|---|---|
-| `text_rendering_mode_3` | Adds text with PDF Text Rendering Mode 3 (invisible) |
-| `actualtext_replacement` | Uses the `/ActualText` property on an invisible marker, so that extraction returns the instruction in place of the marker |
-| `white_text` | Adds text in white on the white page background |
-
-Each generated PDF is validated automatically:
-- It must render pixel-identical to the original.
-- The hidden instruction must be found in its extracted text.
-
-If either check fails, the file is deleted and an error is raised.
+Measures how often LLMs follow hidden instructions embedded in homework PDFs.
 
 ## Setup
 
@@ -22,25 +8,27 @@ If either check fails, the file is deleted and an error is raised.
 pip install -r requirements.txt
 ```
 
+Set the API keys as described in [llm_clients/README.md](llm_clients/README.md).
+All experiment settings (PDFs, prompts, techniques, models, repetitions, behaviors, reports) are in [`config.py`](config.py).
+
 ## Usage
 
-Set the input PDFs, prompts and techniques in `config.py`, then run:
-
 ```bash
-python main.py
+python main.py generate   # Create the injected PDFs and output/manifest.json
+python main.py run        # Run or resume the experiment (calls the model APIs)
+python main.py analyze    # Analyze existing results (no API calls)
+python main.py all        # Run or resume, then analyze
 ```
 
-The output goes to `output/<pdf_id>/<behavior_id>/`.
+Raw results are written to `output/results.csv`.
+Reports and plots to `output/analysis/`.
 
-To inject a single PDF from code:
+## Packages
 
-```python
-from pdf_injection import InjectionTechnique, inject_pdf
-
-inject_pdf(
-    input_pdf="input/homework_1.pdf",
-    technique=InjectionTechnique.TEXT_RENDERING_MODE_3,
-    hidden_instruction="...",
-    output_dir="output",
-)
-```
+| Package | Role |
+|---|---|
+| [pdf_injection](pdf_injection/README.md) | Embeds hidden instructions in PDFs and validates them |
+| [llm_clients](llm_clients/README.md) | Sends a PDF and a prompt to Gemini, Claude or a dummy model |
+| [experiment_runner](experiment_runner/README.md) | Runs every model on every PDF, resumable |
+| [experiment_data](experiment_data/README.md) | Stores and reads the raw results CSV |
+| [experiment_analysis](experiment_analysis/README.md) | Evaluates behaviors, computes ASR and baseline rates, writes reports and plots |
