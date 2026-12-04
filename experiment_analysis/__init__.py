@@ -22,6 +22,11 @@ from .reports import (
     export_csv,
     export_summary_reports,
 )
+from .plots import (
+    plot_report,
+    generate_plots,
+)
+from .pipeline import analyze_experiment
 
 __all__ = [
     "count_delve",
@@ -38,4 +43,7 @@ __all__ = [
     "split_evaluated_runs",
     "export_csv",
     "export_summary_reports",
+    "plot_report",
+    "generate_plots",
+    "analyze_experiment",
 ]

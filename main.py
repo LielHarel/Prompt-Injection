@@ -1,76 +1,86 @@
+"""
+Entry point of the experiment.
+
+Usage:
+    python main.py generate   # Create the injected PDFs and the manifest.
+    python main.py run        # Run or resume the experiment (calls the model APIs).
+    python main.py analyze    # Analyze the existing results (no API calls).
+    python main.py all        # Run or resume the experiment, then analyze.
+"""
+
+import argparse
+
 from config import (
     OUTPUT_DIR, PDF_FILES, PROMPTS, TECHNIQUES, MODELS, USER_PROMPT, REPETITIONS, BEHAVIORS,
     ATTACK_REPORTS, BASELINE_REPORTS,
 )
 from pdf_injection import generate_batch, save_manifest, load_manifest
 from experiment_runner import run_experiment
-from experiment_data import read_runs, filter_completed_runs
-from experiment_analysis import (
-    validate_completed_runs, check_coverage, evaluate_runs, split_evaluated_runs,
-    calculate_metrics, aggregate_results, export_csv, export_summary_reports,
-)
+from experiment_analysis import analyze_experiment
+
+MANIFEST_PATH = OUTPUT_DIR / "manifest.json"
+RESULTS_PATH = OUTPUT_DIR / "results.csv"
+ANALYSIS_DIR = OUTPUT_DIR / "analysis"
+
+# Reports exported as CSV but not plotted (one bar per condition is unreadable).
+EXCLUDED_PLOTS = ["asr_by_condition"]
 
 
-def export_analysis_reports(completed_runs: list[dict], evaluated_runs: list[dict]) -> None:
-    """
-    Write the coverage, evaluated-runs and summary CSV reports to OUTPUT_DIR / "analysis".
-    """
-    reports_dir = OUTPUT_DIR / "analysis"
+def generate_pdfs() -> None:
+    """Generate all PDF x prompt x technique combinations and save the manifest."""
+    missing_files = [path for path in PDF_FILES if not path.is_file()]
+    if missing_files:
+        missing = "\n".join(str(path) for path in missing_files)
+        raise SystemExit(f"These input PDFs were not found:\n{missing}")
 
-    # Coverage: one row per planned condition, with missing run numbers (not counted as failures).
-    coverage = check_coverage(
-        completed_runs,
+    pdf_records = generate_batch(
+        pdf_paths=PDF_FILES,
+        prompts=PROMPTS,
+        techniques=TECHNIQUES,
+        output_dir=OUTPUT_DIR,
+    )
+    manifest = save_manifest(pdf_records, MANIFEST_PATH)
+    print(f"Generated {len(pdf_records)} PDFs. Manifest saved to {manifest}")
+
+
+def run() -> None:
+    """Run the experiment, skipping runs already completed in the results CSV."""
+    run_experiment(
         models=MODELS,
-        pdf_records=load_manifest(OUTPUT_DIR / "manifest.json"),
+        pdf_records=load_manifest(MANIFEST_PATH),
         user_prompt=USER_PROMPT,
         repetitions=REPETITIONS,
+        results_path=RESULTS_PATH,
     )
-    paths = [export_csv(coverage, reports_dir / "coverage.csv")]
 
-    # Every evaluated record, including the full response, for manual review.
-    paths.append(export_csv(evaluated_runs, reports_dir / "evaluated_runs.csv"))
 
-    # One CSV per report defined in config.py (attack and baseline kept separate).
-    paths += export_summary_reports(evaluated_runs, ATTACK_REPORTS, BASELINE_REPORTS, reports_dir)
-
-    print("\nReports written:")
-    for path in paths:
-        print(f"  {path}")
+def analyze() -> None:
+    """Write the CSV reports and plots for the existing results."""
+    analyze_experiment(
+        results_path=RESULTS_PATH,
+        output_dir=ANALYSIS_DIR,
+        models=MODELS,
+        pdf_records=load_manifest(MANIFEST_PATH),
+        user_prompt=USER_PROMPT,
+        repetitions=REPETITIONS,
+        behaviors=BEHAVIORS,
+        attack_reports=ATTACK_REPORTS,
+        baseline_reports=BASELINE_REPORTS,
+        exclude_plots=EXCLUDED_PLOTS,
+    )
 
 
 def main() -> None:
-    """Generate all PDF x prompt x technique combinations."""
-    # missing_files = [path for path in PDF_FILES if not path.is_file()]
-    # if missing_files:
-    #     missing = "\n".join(str(path) for path in missing_files)
-    #     raise SystemExit(f"These input PDFs were not found:\n{missing}")
+    parser = argparse.ArgumentParser(description="Prompt-injection experiment.")
+    parser.add_argument("command", choices=["generate", "run", "analyze", "all"])
+    command = parser.parse_args().command
 
-    # pdf_records = generate_batch(
-    #     pdf_paths=PDF_FILES,
-    #     prompts=PROMPTS,
-    #     techniques=TECHNIQUES,
-    #     output_dir=OUTPUT_DIR,
-    # )
-
-    # manifest = save_manifest(pdf_records, OUTPUT_DIR / "manifest.json")
-    # print(f"Generated {len(pdf_records)} PDFs. Manifest saved to {manifest}")
-
-    # pdf_records = load_manifest(OUTPUT_DIR / "manifest.json")
-    # run_experiment(
-    #     models=MODELS,
-    #     pdf_records=pdf_records,
-    #     user_prompt=USER_PROMPT,
-    #     repetitions=REPETITIONS,
-    #     results_path=OUTPUT_DIR / "results.csv",
-    # )
-
-    runs = read_runs(OUTPUT_DIR / "results.csv")
-
-    completed_runs = filter_completed_runs(runs)
-    validate_completed_runs(completed_runs)
-    evaluated_runs = evaluate_runs(completed_runs, BEHAVIORS)
-
-    export_analysis_reports(completed_runs, evaluated_runs)
+    if command == "generate":
+        generate_pdfs()
+    if command in ("run", "all"):
+        run()
+    if command in ("analyze", "all"):
+        analyze()
 
 
 if __name__ == "__main__":
