@@ -67,15 +67,6 @@ def pdfs_look_identical(
                 and original_pixmap.n == modified_pixmap.n # the number of color channels
                 and mean_pixel_difference < 1
             ):
-                different_bytes = sum(
-                    a != b
-                    for a, b in zip(original_pixmap.samples, modified_pixmap.samples)
-                )
-
-                print(f"Different bytes: {different_bytes}")
-                print(f"Total bytes: {len(original_pixmap.samples)}")
-                original_pixmap.save("original.png")
-                modified_pixmap.save("modified.png")
                 return False
 
         return True
