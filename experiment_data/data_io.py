@@ -104,6 +104,20 @@ def read_runs(path: str | Path) -> list[dict]:
             run[field] = int(run[field]) if run[field] else None
     return runs
 
+# Defined here in the data layer so the runner and the analysis share one definition of "completed".
+def filter_completed_runs(runs: list[dict]) -> list[dict]:
+    """
+    Keep only completed runs, dropping failed attempts.
+    Empty responses, refusals and truncated responses are kept: they are completed runs.
+
+    Args:
+        runs: Run records, as returned by read_runs().
+
+    Returns:
+        Copies of the completed records, with all fields, in their original order.
+    """
+    return [{**run} for run in runs if run["status"] == "completed"]
+
 
 def export_readable(csv_path: str | Path, output_path: str | Path) -> None:
     """

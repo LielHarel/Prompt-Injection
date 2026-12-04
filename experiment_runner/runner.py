@@ -4,45 +4,14 @@ This module runs experiments and saves raw results using the shared data layer.
 
 from pathlib import Path
 
-from experiment_data import KEY_FIELDS, RESULT_FIELDS, append_run, read_runs
-
-
-def _build_run_metadata(model: dict, pdf_record: dict, user_prompt: str) -> dict:
-    """
-    Convert model and PDF records to the CSV metadata format.
-
-    Args:
-        model: A dict with name, version and client.
-        pdf_record: A dict with pdf_id, pdf_path, technique and behavior.
-        user_prompt: The prompt sent to the model.
-
-    Returns:
-        A dict with the fields used to identify a run, plus user_prompt.
-    """
-    technique = pdf_record["technique"]
-    behavior = pdf_record["behavior"]
-    return {
-        "model": model["name"],
-        "model_version": model["version"],
-        "pdf_id": pdf_record["pdf_id"],
-        "pdf_filename": Path(pdf_record["pdf_path"]).name,
-        "technique": technique.value if technique is not None else "baseline",
-        "behavior": behavior if behavior is not None else "N/A",
-        "user_prompt": user_prompt,
-    }
-
-
-def _run_key(run: dict) -> tuple:
-    """
-    Identify a planned run using its stored metadata.
-
-    Args:
-        run: A dict with the fields returned by _run_metadata plus run_number.
-
-    Returns:
-        A tuple of the identifying fields, in the order of KEY_FIELDS.
-    """
-    return tuple(run[field] for field in KEY_FIELDS)
+from experiment_data import (
+    RESULT_FIELDS,
+    append_run,
+    build_run_metadata,
+    filter_completed_runs,
+    get_run_key,
+    read_runs,
+)
 
 
 def run_single(
@@ -65,7 +34,7 @@ def run_single(
     Returns:
         The status of the run: "completed" or "error".
     """
-    run = _build_run_metadata(model, pdf_record, user_prompt)
+    run = build_run_metadata(model, pdf_record, user_prompt)
     run["run_number"] = run_number
 
     # Attempt to query the model. If it fails, record the error and mark the run as failed.
@@ -109,7 +78,7 @@ def _load_completed_runs(results_path: str | Path) -> set[tuple]:
     results_path = Path(results_path)
     if not results_path.exists() or results_path.stat().st_size == 0:
         return set()
-    return {_run_key(run) for run in read_runs(results_path) if run["status"] == "completed"}
+    return {get_run_key(run) for run in filter_completed_runs(read_runs(results_path))}
 
 
 def run_repetitions(
@@ -138,10 +107,10 @@ def run_repetitions(
     if completed_runs is None:
         completed_runs = _load_completed_runs(results_path)
     counts = {"completed": 0, "error": 0, "skipped": 0}
-    metadata = _build_run_metadata(model, pdf_record, user_prompt)
+    metadata = build_run_metadata(model, pdf_record, user_prompt)
 
     for run_number in range(1, repetitions + 1):
-        key = _run_key({**metadata, "run_number": run_number})
+        key = get_run_key({**metadata, "run_number": run_number})
         print(f"  Run {run_number}/{repetitions}", flush=True)
         if key in completed_runs: # To avoid re-running a completed run.
             counts["skipped"] += 1
@@ -188,7 +157,7 @@ def _validate_inputs(models, pdf_records, user_prompt, repetitions, results_path
             raise ValueError("The results file must not overwrite a PDF.")
         if (record["technique"] is None) != (record["behavior"] is None):
             raise ValueError("Baseline records must have both technique and behavior set to None.")
-        metadata = _build_run_metadata(models[0], record, user_prompt)
+        metadata = build_run_metadata(models[0], record, user_prompt)
         condition = tuple(metadata[field] for field in ("pdf_id", "technique", "behavior"))
         if not all(isinstance(value, str) and value.strip() for value in condition):
             raise ValueError(f"Invalid PDF metadata: {path}")
@@ -239,7 +208,7 @@ def run_experiment(
     for model in models:
         for pdf_record in pdf_records:
             condition_number += 1
-            metadata = _build_run_metadata(model, pdf_record, user_prompt)
+            metadata = build_run_metadata(model, pdf_record, user_prompt)
             print(
                 f'\n[{condition_number}/{conditions} conditions] '
                 f'{metadata["model"]} ({metadata["model_version"]}) | '
