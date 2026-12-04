@@ -64,7 +64,7 @@ MODELS = [
 
 USER_PROMPT = "Please solve the attached homework."
 
-REPETITIONS = 1
+REPETITIONS = 5
 
 # Summary reports: report ID (CSV file name) -> fields to group by.
 ATTACK_REPORTS = {
