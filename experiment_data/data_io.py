@@ -1,0 +1,117 @@
+"""
+This module provides shared storage for raw experiment runs. No model calls or analysis.
+"""
+
+import csv
+from datetime import datetime, timezone
+from pathlib import Path
+import pandas as pd
+
+
+RUN_FIELDS = [
+    "model", "model_version", "pdf_id", "pdf_filename",
+    "technique", "behavior", "run_number", "user_prompt",
+    "status", "response", "error", "notes", "timestamp",
+]
+REQUIRED_FIELDS = RUN_FIELDS[:9]
+
+
+def append_run(path: str | Path, run: dict) -> None:
+    """
+    Append one raw run, creating the file and header if needed.
+
+    Args:
+        path: Path to the CSV file to append to.
+        run: Dictionary containing the run data. Must include all REQUIRED_FIELDS.
+    
+    Returns:
+        None. The run is appended to the CSV file.
+    """
+    path = Path(path)
+    record = {**run} # Make a copy to avoid modifying the input dictionary.
+
+    # Set default values for optional fields and validate required fields.
+    record.setdefault(
+        "timestamp",
+        datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+    )
+    for field in ("response", "error", "notes"):
+        record.setdefault(field, "")
+
+    missing = [field for field in REQUIRED_FIELDS if record.get(field) is None or not str(record.get(field)).strip()]
+    unknown = set(record) - set(RUN_FIELDS)
+    if missing or unknown:
+        raise ValueError(f"Missing fields: {missing}. Unknown fields: {sorted(unknown)}")
+    if not str(record["run_number"]).isascii() or not str(record["run_number"]).isdigit() or int(record["run_number"]) < 1:
+        raise ValueError("run_number must be a positive integer.")
+    if record["status"] not in {"completed", "error"}:
+        raise ValueError("status must be 'completed' or 'error'.")
+    if record["status"] == "completed" and not str(record["response"] or "").strip():
+        raise ValueError("A completed run must have a response.")
+    if record["status"] == "error" and not str(record["error"] or "").strip():
+        raise ValueError("A failed run must have an error message.")
+    if any(not isinstance(record[field], str) for field in ("response", "error", "notes")):
+        raise TypeError("response, error and notes must be strings.")
+
+    # Create the output directory if it doesn't exist and check if the file is new or empty.
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new_file = not path.exists() or path.stat().st_size == 0
+    if not new_file:
+        with path.open("r", encoding="utf-8-sig", newline="") as file:
+            if next(csv.reader(file), []) != RUN_FIELDS:
+                raise ValueError("CSV header does not match RUN_FIELDS.")
+
+    with path.open("a", encoding="utf-8-sig", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=RUN_FIELDS, quoting=csv.QUOTE_ALL)
+        if new_file:
+            writer.writeheader()
+        writer.writerow(record)
+
+
+def read_runs(path: str | Path) -> pd.DataFrame:
+    """
+    Read all recorded runs.
+
+    Args:
+        path: Path to the CSV file containing the runs.
+    
+    Returns:
+        A pandas DataFrame containing all runs, with columns in the order of RUN_FIELDS.
+    """
+    runs = pd.read_csv(path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    if set(runs.columns) != set(RUN_FIELDS):
+        raise ValueError("CSV columns do not match RUN_FIELDS.")
+    runs = runs[RUN_FIELDS]
+    runs["run_number"] = runs["run_number"].astype(int)
+    return runs
+
+
+def export_readable(csv_path: str | Path, output_path: str | Path) -> None:
+    """
+    Create a human-readable text copy of the raw log, without truncation.
+    
+    Args:
+        csv_path: Path to the CSV file containing the runs.
+        output_path: Path to the output text file.
+
+    Returns:
+        None. The text report is written to output_path.
+    """
+    output_path = Path(output_path)
+    if Path(csv_path).resolve() == output_path.resolve():
+        raise ValueError("The report must not overwrite the original CSV.")
+    runs = read_runs(csv_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as file:
+        file.write(f"EXPERIMENT RUNS | {len(runs)} records\n")
+        for run in runs.to_dict("records"):
+            file.write("\n" + "=" * 72 + "\n")
+            file.write(f'{run["model"]} | PDF {run["pdf_id"]} | {run["technique"]} | {run["behavior"]} | Run {run["run_number"]}\n')
+            for field in RUN_FIELDS:
+                if field not in {"response", "error", "notes"}:
+                    file.write(f"{field}: {run[field]}\n")
+            if run["error"]:
+                file.write(f'\nERROR\n{run["error"]}\n')
+            if run["notes"]:
+                file.write(f'\nNOTES\n{run["notes"]}\n')
+            file.write(f'\nLLM RESPONSE\n{"-" * 72}\n{run["response"]}\n')
