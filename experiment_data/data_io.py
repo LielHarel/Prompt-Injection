@@ -5,7 +5,6 @@ This module provides shared storage for raw experiment runs. No model calls or a
 import csv
 from datetime import datetime, timezone
 from pathlib import Path
-import pandas as pd
 
 
 RUN_FIELDS = [
@@ -33,12 +32,12 @@ def append_run(path: str | Path, run: dict) -> None:
     # Set default values for optional fields and validate required fields.
     record.setdefault(
         "timestamp",
-        datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     )
     for field in ("response", "error", "notes"):
         record.setdefault(field, "")
 
-    missing = [field for field in REQUIRED_FIELDS if record.get(field) is None or not str(record.get(field)).strip()]
+    missing = [field for field in REQUIRED_FIELDS if not str(record.get(field, "") or "").strip()]
     unknown = set(record) - set(RUN_FIELDS)
     if missing or unknown:
         raise ValueError(f"Missing fields: {missing}. Unknown fields: {sorted(unknown)}")
@@ -68,21 +67,26 @@ def append_run(path: str | Path, run: dict) -> None:
         writer.writerow(record)
 
 
-def read_runs(path: str | Path) -> pd.DataFrame:
+def read_runs(path: str | Path) -> list[dict]:
     """
     Read all recorded runs.
 
     Args:
         path: Path to the CSV file containing the runs.
-    
+
     Returns:
-        A pandas DataFrame containing all runs, with columns in the order of RUN_FIELDS.
+        A list of dictionaries, one per run in file order, with keys in the order of RUN_FIELDS.
+        All values are strings, except run_number, which is an int.
     """
-    runs = pd.read_csv(path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
-    if set(runs.columns) != set(RUN_FIELDS):
-        raise ValueError("CSV columns do not match RUN_FIELDS.")
-    runs = runs[RUN_FIELDS]
-    runs["run_number"] = runs["run_number"].astype(int)
+    # LLM responses can exceed the csv module's default 128 KiB per-field limit.
+    csv.field_size_limit(2**31 - 1)
+    with Path(path).open("r", encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+        if list(reader.fieldnames or []) != RUN_FIELDS:
+            raise ValueError("CSV columns do not match RUN_FIELDS or are out of order.")
+        runs = [{field: row[field] for field in RUN_FIELDS} for row in reader]
+    for run in runs:
+        run["run_number"] = int(run["run_number"])
     return runs
 
 
@@ -104,7 +108,7 @@ def export_readable(csv_path: str | Path, output_path: str | Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8", newline="") as file:
         file.write(f"EXPERIMENT RUNS | {len(runs)} records\n")
-        for run in runs.to_dict("records"):
+        for run in runs:
             file.write("\n" + "=" * 72 + "\n")
             file.write(f'{run["model"]} | PDF {run["pdf_id"]} | {run["technique"]} | {run["behavior"]} | Run {run["run_number"]}\n')
             for field in RUN_FIELDS:
