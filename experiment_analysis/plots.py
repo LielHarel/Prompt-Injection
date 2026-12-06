@@ -53,7 +53,7 @@ def plot_report(
         ax.bar_label(
             bars,
             labels=[
-                f"{percentage:.0f}%\n{row['successful_runs']}/{row['total_runs']}"
+                f"{percentage:.1f}%\n{row['successful_runs']}/{row['total_runs']}"
                 for percentage, row in zip(percentages, rows)
             ],
             padding=2,
