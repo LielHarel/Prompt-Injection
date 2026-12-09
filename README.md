@@ -11,7 +11,7 @@ pip install -r requirements.txt
 Set the API keys as described in [llm_clients/README.md](llm_clients/README.md).
 All experiment settings (PDFs, prompts, techniques, models, repetitions, behaviors, reports) are in [`config.py`](config.py).
 
-## Usage
+## Usage - Reproduce the experiment
 
 ```bash
 python main.py generate   # Create the injected PDFs and output/manifest.json
