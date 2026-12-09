@@ -6,6 +6,7 @@ Specifically, it supports the following applications:
     3. For a long prompt, the prompt is split and inserted accordingly.
 """
 
+
 from pathlib import Path
 from datetime import datetime
 import itertools
