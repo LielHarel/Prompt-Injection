@@ -1,6 +1,7 @@
 # Prompt Injection in PDFs Experiment
 
 Measures how often LLMs follow hidden instructions embedded in homework PDFs.
+[Here](https://docs.google.com/presentation/d/199Jz-2u75AZoKQPkc9qcqf2UlW89tlOh/edit?usp=sharing&ouid=102651696983641296986&rtpof=true&sd=true) there is a full detailed presentation about the experiment.
 
 ## Setup
 
