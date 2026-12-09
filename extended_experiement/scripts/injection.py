@@ -710,7 +710,7 @@ if __name__ == "__main__":
 
 
     variants = [
-
+            # For the final experiement
         {
             "title": "LOCATIONS_black_homo_final",
             "color": "black",
